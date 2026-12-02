@@ -42,7 +42,7 @@ footer b{color:var(--txt)}
 @media(max-width:560px){.ex{font-size:12px}.name{font-size:14px}}
 </style></head><body><div class="wrap">
 <h1><span class="logo">⚡ Hermes</span> — Capabilities &amp; Skills</h1>
-<p class="sub">An autonomous home-automation <b>SRE</b> agent. Below: the <b>11 always-on core tools</b> that are built in, and <b>87 on-demand skills</b> across 16 sections. Each entry shows what it does and a short <b>in-practice</b> example of it in use.</p>
+<p class="sub">An autonomous home-automation <b>SRE</b> agent. Below: the <b>11 always-on core tools</b> that are built in, and <b>90 on-demand skills</b> across 16 sections. Each entry shows what it does and a short <b>in-practice</b> example of it in use.</p>
 
 <div class="legend">
   <div><span class="k">Core tools</span><span>Always-active capabilities wired into the agent itself — how it sees, speaks, and acts.</span></div>
@@ -119,11 +119,12 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">monitoring-expert</div><div class="desc">Observability stack: Prometheus + Grafana, structured logging, alert rules, tracing, load testing, and capacity planning.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “why did the doorbell pipeline stall?” → reads the Prometheus targets and Grafana panel for the failing step.</div></div>
 </div></section>
 
-<section id="mail"><h2 class="lbl">Email <span class="count">3</span></h2>
+<section id="mail"><h2 class="lbl">Email <span class="count">4</span></h2>
 <div class="grid">
 <div class="card"><div class="name">email-inbox-triage</div><div class="desc">Triage an inbox: prioritize threads and draft replies safely.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “sort my inbox by urgency” → ranks threads and drafts the three that need action.</div></div>
 <div class="card"><div class="name">gmail-himalaya</div><div class="desc">Manage the account’s email via himalaya on this install.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “did I reply to the contractor?” → checks and shows that thread.</div></div>
 <div class="card"><div class="name">himalaya</div><div class="desc">Send and manage IMAP/SMTP email from the terminal.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “send that invoice receipt” → composes and sends it over SMTP.</div></div>
+<div class="card"><div class="name">inbox</div><div class="desc">Master inbox triage framework: classify every thread, spot blockers and deadlines, surface only what needs you.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “run my inbox review” → full snapshot ranked signal / decision / waiting / noise, with next moves.</div></div>
 </div></section>
 
 <section id="gen"><h2 class="lbl">General &amp; Utilities <span class="count">9</span></h2>
@@ -167,7 +168,7 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">youtube-tutorial-study</div><div class="desc">Turn tutorial videos into tabbed HTML study guides.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “turn the Zigbee tutorial into steps” → transcribes it into a study guide.</div></div>
 </div></section>
 
-<section id="mlops"><h2 class="lbl">MLOps &amp; LLMs <span class="count">11</span></h2>
+<section id="mlops"><h2 class="lbl">MLOps &amp; LLMs <span class="count">13</span></h2>
 <div class="grid">
 <div class="card"><div class="name">audiocraft-audio-generation</div><div class="desc">AudioCraft: MusicGen text-to-music, AudioGen text-to-sound.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “a rain + SFX sound bed” → composes it via AudioCraft.</div></div>
 <div class="card"><div class="name">chroma</div><div class="desc">Embedding store for RAG and semantic search.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “find the closest match in the corpus” → runs the vector query.</div></div>
@@ -180,6 +181,8 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">segment-anything-model</div><div class="desc">SAM: zero-shot image segmentation via points, boxes, and masks.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “mask out the sky” → runs SAM on the image.</div></div>
 <div class="card"><div class="name">serving-llms-vllm</div><div class="desc">vLLM: high-throughput serving, OpenAI-compatible API, quantization.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “serve the 27B model on the big rig” → launches vLLM.</div></div>
 <div class="card"><div class="name">weights-and-biases</div><div class="desc">Log ML experiments, sweeps, and track the model registry.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “track this fine-tune” → logs the runs and sweeps.</div></div>
+<div class="card"><div class="name">langfuse</div><div class="desc">Open-source LLM observability: trace agent runs, inspect prompts and costs, manage a self-hosted project.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “where did that run spend its tokens?” → pulls the trace from the lab’s Langfuse stack.</div></div>
+<div class="card"><div class="name">hindsight-docs</div><div class="desc">Full Hindsight reference: local AI memory, decision models, and the TypeSafe Jev backend — install, configure, integrate.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “how do I wire Jev into an app?” → returns the exact env config and API examples.</div></div>
 </div></section>
 
 <section id="prod"><h2 class="lbl">Productivity &amp; Docs <span class="count">10</span></h2>
@@ -226,6 +229,6 @@ footer b{color:var(--txt)}
 
 <footer>
   <b>Sanitization note:</b> This public page lists the agent’s capabilities and skills only. It deliberately omits host names, IP addresses, ports, mount paths, user names, and any credentials or keys. The lab’s three machines are shown only by role: <b>smart-home server · AI rig · general PC</b>.<br>
-  Hermes Agent (Nous Research) · 87 on-demand skills across 16 sections · 11 always-on core tools · skills security-scanned via the curated registry · <span class="updated">last updated 2026-11-26</span>
+  Hermes Agent (Nous Research) · 90 on-demand skills across 16 sections · 11 always-on core tools · skills security-scanned via the curated registry · <span class="updated">last updated 2026-12-02</span>
 </footer>
 </div></body></html>
