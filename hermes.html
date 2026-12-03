@@ -42,7 +42,7 @@ footer b{color:var(--txt)}
 @media(max-width:560px){.ex{font-size:12px}.name{font-size:14px}}
 </style></head><body><div class="wrap">
 <h1><span class="logo">⚡ Hermes</span> — Capabilities &amp; Skills</h1>
-<p class="sub">An autonomous home-automation <b>SRE</b> agent. Below: the <b>11 always-on core tools</b> that are built in, and <b>90 on-demand skills</b> across 16 sections. Each entry shows what it does and a short <b>in-practice</b> example of it in use.</p>
+<p class="sub">An autonomous home-automation <b>SRE</b> agent. Below: the <b>11 always-on core tools</b> that are built in, and <b>92 on-demand skills</b> across 16 sections. Each entry shows what it does and a short <b>in-practice</b> example of it in use.</p>
 
 <div class="legend">
   <div><span class="k">Core tools</span><span>Always-active capabilities wired into the agent itself — how it sees, speaks, and acts.</span></div>
@@ -73,7 +73,7 @@ footer b{color:var(--txt)}
 <div class="pill"><div class="t">🔐 Vault</div><div class="d">Password-manager integration — credentials typed by the vault, never through chat.</div><div class="ex"><span class="exk">in practice</span>A site login → types the username, the vault fills the password, G approves.</div></div>
 </div></section>
 
-<section id="aut"><h2 class="lbl">Autonomous AI &amp; Orchestration <span class="count">10</span></h2>
+<section id="aut"><h2 class="lbl">Autonomous AI &amp; Orchestration <span class="count">11</span></h2>
 <div class="grid">
 <div class="card"><div class="name">hermes-agent</div><div class="desc">Use, configure, theme, and extend the Hermes Agent itself.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “add a status pill to my channel” → wires a job + a native message.</div></div>
 <div class="card"><div class="name">hermes-cron-jobs</div><div class="desc">Skip, pause, resume, or create scheduled cron jobs.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “skip the next two camera analyses” → adjusts the job and confirms.</div></div>
@@ -85,11 +85,11 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">agent-security-hardening</div><div class="desc">Security hardening guidance for AI agent runtimes: untrusted content, tool invocation, credentials, workspace writes, and multi-tenant safety.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “we are building a new agent worker” → reviews its tool surface and hardening gaps before it ships.</div></div>
 <div class="card"><div class="name">hermes-config-git-backup</div><div class="desc">Version-control a Hermes Agent setup to a private GitHub repo — configs, skills, and secrets tracked safely with a fail-closed .gitignore.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “keep my Hermes setup backed up” → commits the config, pushes to the private repo, verifies the push.</div></div>
 <div class="card"><div class="name">skill-vetter</div><div class="desc">Security-first vetting of third-party skills before install — scans for red flags, permission scope, and suspicious patterns, then issues a verdict.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “vet this new skill before enabling it” → reads the source, sweeps for risky patterns, hands back a clean/pending/critical verdict.</div></div>
+<div class="card"><div class="name">security-threat-model</div><div class="desc">Repo-grounded threat modeling: enumerate trust boundaries, assets, abuse paths, and mitigations, and write a concise Markdown threat model.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “threat model this repo before launch” → walks the boundaries, lists the abuse paths, drops the Markdown model.</div></div>
 </div></section>
 
-<section id="cre"><h2 class="lbl">Creative &amp; Design <span class="count">14</span></h2>
+<section id="cre"><h2 class="lbl">Creative &amp; Design <span class="count">13</span></h2>
 <div class="grid">
-<div class="card"><div class="name">ascii-art</div><div class="desc">ASCII art: pyfiglet, cowsay, boxes, image-to-ascii.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “banner my name for the channel” → renders clean ANSI art.</div></div>
 <div class="card"><div class="name">comfyui</div><div class="desc">Generate images, video, and audio via diffusion workflows.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “a hero image for this page” → runs the workflow and drops a PNG.</div></div>
 <div class="card"><div class="name">comfy-imagegen-44</div><div class="desc">Local image generation on the AI rig via ComfyUI and the Z-Image graph.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “render a product still” → drives the local Z-Image graph and returns the PNG, no cloud calls.</div></div>
 <div class="card"><div class="name">design-md</div><div class="desc">Author, validate, and export DESIGN.md design-token specs.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “is our card radius a valid token?” → checks it against the spec.</div></div>
@@ -124,7 +124,7 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">email-inbox-triage</div><div class="desc">Triage an inbox: prioritize threads and draft replies safely.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “sort my inbox by urgency” → ranks threads and drafts the three that need action.</div></div>
 <div class="card"><div class="name">gmail-himalaya</div><div class="desc">Manage the account’s email via himalaya on this install.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “did I reply to the contractor?” → checks and shows that thread.</div></div>
 <div class="card"><div class="name">himalaya</div><div class="desc">Send and manage IMAP/SMTP email from the terminal.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “send that invoice receipt” → composes and sends it over SMTP.</div></div>
-<div class="card"><div class="name">inbox</div><div class="desc">Master inbox triage framework: classify every thread, spot blockers and deadlines, surface only what needs you.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “run my inbox review” → full snapshot ranked signal / decision / waiting / noise, with next moves.</div></div>
+<div class="card"><div class="name">Inbox</div><div class="desc">Master any inbox — email, chat, or feeds: triage frameworks, cognitive-load reduction, and multi-channel prioritization.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “run my inbox review” → full snapshot ranked signal / decision / waiting / noise, with next moves.</div></div>
 </div></section>
 
 <section id="gen"><h2 class="lbl">General &amp; Utilities <span class="count">9</span></h2>
@@ -168,7 +168,7 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">youtube-tutorial-study</div><div class="desc">Turn tutorial videos into tabbed HTML study guides.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “turn the Zigbee tutorial into steps” → transcribes it into a study guide.</div></div>
 </div></section>
 
-<section id="mlops"><h2 class="lbl">MLOps &amp; LLMs <span class="count">13</span></h2>
+<section id="mlops"><h2 class="lbl">MLOps &amp; LLMs <span class="count">14</span></h2>
 <div class="grid">
 <div class="card"><div class="name">audiocraft-audio-generation</div><div class="desc">AudioCraft: MusicGen text-to-music, AudioGen text-to-sound.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “a rain + SFX sound bed” → composes it via AudioCraft.</div></div>
 <div class="card"><div class="name">chroma</div><div class="desc">Embedding store for RAG and semantic search.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “find the closest match in the corpus” → runs the vector query.</div></div>
@@ -183,6 +183,7 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">weights-and-biases</div><div class="desc">Log ML experiments, sweeps, and track the model registry.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “track this fine-tune” → logs the runs and sweeps.</div></div>
 <div class="card"><div class="name">langfuse</div><div class="desc">Open-source LLM observability: trace agent runs, inspect prompts and costs, manage a self-hosted project.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “where did that run spend its tokens?” → pulls the trace from the lab’s Langfuse stack.</div></div>
 <div class="card"><div class="name">hindsight-docs</div><div class="desc">Full Hindsight reference: local AI memory, decision models, and the TypeSafe Jev backend — install, configure, integrate.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “how do I wire Jev into an app?” → returns the exact env config and API examples.</div></div>
+<div class="card"><div class="name">local-fleet</div><div class="desc">The local AI inference fleet: which box is serving, which are healthy, why a request routed where — and pulling models onto the right box.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “which box am I on?” → checks fleet health and reports routing and fallback.</div></div>
 </div></section>
 
 <section id="prod"><h2 class="lbl">Productivity &amp; Docs <span class="count">10</span></h2>
@@ -216,10 +217,11 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">faceid-maintainer</div><div class="desc">Monitor, troubleshoot, and maintain the Face ID service (InsightFace + Immich + Home Assistant).</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “is face recognition working?” → runs the daily check across all three services.</div></div>
 </div></section>
 
-<section id="sw"><h2 class="lbl">Software Development <span class="count">2</span></h2>
+<section id="sw"><h2 class="lbl">Software Development <span class="count">3</span></h2>
 <div class="grid">
 <div class="card"><div class="name">github</div><div class="desc">GitHub via the gh CLI: PRs, issues, reviews, repos, auth.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “what’s open on the repo?” → lists the PRs, issues, and CI state.</div></div>
 <div class="card"><div class="name">plan</div><div class="desc">Write a markdown plan to .hermes/plans/; no execution.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “plan the migration before we touch anything” → drafts the plan and waits.</div></div>
+<div class="card"><div class="name">jev-questions</div><div class="desc">Writing effective TypeSafe Jev questions: atomic decomposition, state preparation, and confidence gating for triage, review gating, and failure classification.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “gate the review with Jev” → decomposes the check into typed questions and reads the calibrated probabilities.</div></div>
 </div></section>
 
 <section id="web"><h2 class="lbl">Web Recovery <span class="count">1</span></h2>
@@ -229,6 +231,6 @@ footer b{color:var(--txt)}
 
 <footer>
   <b>Sanitization note:</b> This public page lists the agent’s capabilities and skills only. It deliberately omits host names, IP addresses, ports, mount paths, user names, and any credentials or keys. The lab’s three machines are shown only by role: <b>smart-home server · AI rig · general PC</b>.<br>
-  Hermes Agent (Nous Research) · 90 on-demand skills across 16 sections · 11 always-on core tools · skills security-scanned via the curated registry · <span class="updated">last updated 2026-12-02</span>
+  Hermes Agent (Nous Research) · 92 on-demand skills across 16 sections · 11 always-on core tools · skills security-scanned via the curated registry · <span class="updated">last updated 2026-12-02</span>
 </footer>
 </div></body></html>
