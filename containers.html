@@ -1,345 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Container Directory · Smartihats Home Lab</title>
-  <meta name="description" content="A public, sanitized directory of the Docker containers keeping the Smartihats home lab running — grouped by stack, with a light touch of office politics.">
-  <meta name="color-scheme" content="light dark">
-  <style>
-    :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --ink: #1c2330;
-      --muted: #5b6575;
-      --line: #e3e7ee;
-      --accent: #2f6fed;
-      --accent-soft: #e8f0fe;
-      --ok: #1d9e6f;
-      --ok-soft: #e4f6ee;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f141c;
-        --card: #171f2b;
-        --ink: #e8edf5;
-        --muted: #94a0b3;
-        --line: #263245;
-        --accent: #6ea8ff;
-        --accent-soft: #1b2b45;
-        --ok: #48c793;
-        --ok-soft: #143527;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-    header { margin-bottom: 2.5rem; }
-    header .kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-    h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0.35rem 0 0.5rem; letter-spacing: -0.02em; }
-    header p.sub { margin: 0; color: var(--muted); max-width: 62ch; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Container Directory — Smartihats home lab</title>
+<meta name="description" content="The containers running in the Smartihats home lab: the Smart Home Server, a general-purpose PC, and a local AI inference rig.">
+<style>
+:root{
+  --bg:#0c0d11; --bg2:#121319; --card:#171821; --card2:#1d1f2b;
+  --txt:#e8e9ef; --muted:#9aa0b4; --faint:#6a6f83;
+  --line:#262a38; --line2:#31364a;
+  --acc:#7c5cff; --acc2:#39d0ff;
+  --ok:#2fd08a;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font:15px/1.62 -apple-system,"SF Pro Text","Segoe UI",Inter,Roboto,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+::selection{background:rgba(124,92,255,.3)}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(100% - 40px,var(--maxw));margin-inline:auto}
 
-    .host { margin-top: 2.5rem; }
-    .host-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    h2 { font-size: 1.25rem; margin: 0; letter-spacing: -0.01em; }
-    .count { font-size: 0.78rem; font-weight: 600; color: var(--muted); background: var(--accent-soft); padding: 0.15rem 0.6rem; border-radius: 999px; }
-    .host-note { width: 100%; color: var(--muted); font-size: 0.9rem; margin: 0.1rem 0 0; }
+/* header */
+h1{font-size:1.75rem;font-weight:700;letter-spacing:-.02em}
+.tagline{color:var(--muted);font-size:.95rem}
+.lead{color:var(--muted);font-size:1rem;max-width:64ch;margin-top:.5rem}
+.lead b{color:var(--txt)}
+.foot{color:var(--faint);font-size:.85rem;margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.sec{color:var(--acc2);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;margin-top:2.8rem;margin-bottom:.7rem;font-weight:600}
 
-    /* Each stack is a tinted panel. Its hue is supplied as --acc; the light
-       background and border are mixed from it, so it adapts to the theme. */
-    .stack {
-      --acc: var(--accent);
-      background: var(--bg);
-      background: color-mix(in srgb, var(--acc) 9%, var(--card));
-      border: 1px solid var(--line);
-      border: 1px solid color-mix(in srgb, var(--acc) 26%, var(--line));
-      border-radius: 16px;
-      padding: 0.85rem 0.95rem 1.05rem;
-      margin-top: 1.1rem;
-    }
-    .stack-head { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-    .stack-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--acc); flex: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 20%, transparent); }
-    .stack-head h3 { margin: 0; font-size: 1rem; letter-spacing: -0.01em; color: color-mix(in srgb, var(--acc) 45%, var(--ink)); }
-    .stack-count { font-size: 0.75rem; font-weight: 600; color: color-mix(in srgb, var(--acc) 70%, var(--muted)); margin-left: auto; white-space: nowrap; }
-    .stack-grid { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+/* hosts */
+h2{display:flex;align-items:center;justify-content:space-between;width:min(100% - 40px,var(--maxw));margin:1.6rem 0 .6rem 0;padding-top:1.6rem;border-top:1px solid var(--line);font-size:1.18rem;font-weight:700;letter-spacing:-.015em}
+h2 .ct{font-size:.92rem;font-weight:600;color:var(--muted);background:var(--card2);padding:3px 12px;border-radius:11px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.55rem;
-      transition: transform 120ms ease, box-shadow 120ms ease;
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15, 25, 45, 0.12); }
-    .card .head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; }
-    .name { font-weight: 650; font-size: 0.96rem; }
-    .badges { margin-left: auto; display: flex; gap: 0.35rem; flex-wrap: wrap; }
-    .badge { font-size: 0.7rem; font-weight: 600; padding: 0.14rem 0.55rem; border-radius: 999px; background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
-    .badge.proj { background: color-mix(in srgb, var(--acc) 16%, transparent); color: color-mix(in srgb, var(--acc) 82%, var(--ink)); }
-    .desc { margin: 0; font-size: 0.9rem; color: var(--muted); }
-    .desc b { color: var(--ink); font-weight: 600; }
+/* card grid */
+.grid{width:min(100% - 40px,var(--maxw));display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:.35rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 15px;display:flex;flex-direction:column;gap:9px}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);transition:.15s}
+.card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card .nm{font-weight:600;font-size:1rem;line-height:1.3}
+.card .role{color:var(--muted);font-size:.82rem;padding-left:27px;min-height:2.2em}
+.card .in{color:var(--faint);font-size:.8rem;line-height:1.5;margin-top:2px}
+.card .in b{color:#cfd3e4;font-weight:600}
+.card .in em{color:#b596ff;font-style:italic}
+.card .cnt{color:var(--muted);font-size:.8rem;display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.card .tag{font-size:.72rem;padding:2px 8px;border-radius:8px;background:var(--card2);color:var(--acc2);font-weight:600;white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px rgba(47,208,138,.5);flex:none}
 
-    footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
-    footer .disclaimer { margin-top: 0.5rem; font-size: 0.8rem; }
-    code { font-family: var(--mono); font-size: 0.875em; }
-    @media (prefers-reduced-motion: reduce) { .card, .card:hover { transform: none; transition: none; } }
-  </style>
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  h1{font-size:1.5rem}
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span class="kicker">Smartihats Home Lab</span>
-      <h1>Container Directory</h1>
-      <p class="sub">
-        The complete roster of Docker containers on duty, across two hosts — grouped by
-        the stack each belongs to. All staff are currently <em>up and running</em>.
-        Public summary only: network details, paths, and employee records have been sanitized by policy.
-      </p>
-    </header>
 
-    <!-- ============ SMART HOME SERVER ============ -->
-    <div class="host" aria-labelledby="s1">
-      <div class="host-head">
-        <h2 id="s1">Smart Home Server</h2>
-        <span class="count">25 containers · 10 stacks</span>
-        <p class="host-note">The one that runs the lights, the documents nobody asks for, and 47 workflows you didn't know existed.</p>
-      </div>
+<div class="wrap" style="padding-top:34px">
+  <h1>Container Directory</h1>
+  <div class="tagline">The live services running across the Smartihats home lab</div>
+  <div class="lead"><b>42 services</b> across three hosts — <b>39 Docker containers</b> plus the native AI inference rig — all up and running. As of <b>4 Dec 2026</b>.</div>
+</div>
 
-      <div class="stack" style="--acc:#2f6fed" role="group" aria-label="Home Assistant and remote access stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Home Assistant &amp; Remote Access</h3><span class="stack-count">3 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">homeassistant</span>
-              <span class="badges"><span class="badge proj">Home Assistant 2026.10</span><span class="badge">running</span></span></div>
-            <p class="desc">Office manager. Remembers when you left the lights on, tells the fridge to be quiet, and files a two-hundred-line incident report whenever someone asks for the Wi-Fi password.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">duckdns</span>
-              <span class="badges"><span class="badge proj">DuckDNS</span><span class="badge">running</span></span></div>
-            <p class="desc">The mail carrier who updates the office address every time the office moves. Free service, no reactivation, never mentions lunch.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">openssh-server</span>
-              <span class="badges"><span class="badge proj">LinuxServer.io openssh-server</span><span class="badge">running</span></span></div>
-            <p class="desc">The sandboxed doorman. Only holds hallway keys — which is exactly why it's the safest doorman in the office.</p>
-          </article>
-        </div>
-      </div>
+<!-- ==================== SMART HOME SERVER ==================== -->
+<h2>Smart Home Server <span class="ct">36 containers · all up</span></h2>
+<div class="grid">
 
-      <div class="stack" style="--acc:#7c3aed" role="group" aria-label="Immich photo stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Immich</h3><span class="stack-count">4 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">immich_server</span>
-              <span class="badges"><span class="badge proj">Immich v3.3</span><span class="badge">running</span></span></div>
-            <p class="desc">The photo vault. Holds every photo, including the ones taken to document the failure of other photos. Self-hosted, because the cloud is basically a parking lot.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">immich_machine_learning</span>
-              <span class="badges"><span class="badge proj">Immich ML v3.3</span><span class="badge">running</span></span></div>
-            <p class="desc">Looks at every face twice and pretends not to recognize the family. Runs facial-recognition shifts like it's a hobby.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">immich_postgres</span>
-              <span class="badges"><span class="badge proj">PostgreSQL 14 + vector</span><span class="badge">running</span></span></div>
-            <p class="desc">Immich's hippocampus. Remembers every caption, every tag, and everything the ML colleague said. Refuses to talk to outsiders.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">immich_redis</span>
-              <span class="badges"><span class="badge proj">Valkey 9</span><span class="badge">running</span></span></div>
-            <p class="desc">Immich's sticky-note habit. Keeps the queues straight so things don't get lost between shifts.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">Prometheus</div><span class="tag">v2.54.1</span></div>
+    <div class="role">Metrics collector for the whole lab</div>
+    <div class="in">Time-series DB that scrapes metrics from every other service. In practice: "why is Home Assistant slow?" → open the graph and see the answer.</div><div class="cnt">1 container</div></div>
 
-      <div class="stack" style="--acc:#16a34a" role="group" aria-label="n8n automation stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>n8n Automation</h3><span class="stack-count">2 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">n8n</span>
-              <span class="badges"><span class="badge proj">n8n 2.42</span><span class="badge">running</span></span></div>
-            <p class="desc">The workflow coordinator. Handles forty-seven automations you didn't know existed and twelve you don't even remember.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">n8n-postgres</span>
-              <span class="badges"><span class="badge proj">PostgreSQL 16</span><span class="badge">running</span></span></div>
-            <p class="desc">n8n's memory. Knows where every workflow body went. Never talks about it in meetings.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">Grafana</div><span class="tag">11.4.0</span></div>
+    <div class="role">Dashboards on top of Prometheus</div>
+    <div class="in">The pretty charts. CPU, RAM, network, disk — everything from Prometheus rendered as live dashboards.</div><div class="cnt">1 container</div></div>
 
-      <div class="stack" style="--acc:#d97706" role="group" aria-label="Paperless-ngx document stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Paperless-ngx</h3><span class="stack-count">4 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">paperless-webserver</span>
-              <span class="badges"><span class="badge proj">Paperless-ngx 3.3</span><span class="badge">running</span></span></div>
-            <p class="desc">The filing cabinet with ambition. Scans everything, files it, and calls it "digitally organized" — nobody has seen the inside since 2024.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">paperless-broker</span>
-              <span class="badges"><span class="badge proj">Redis 7</span><span class="badge">running</span></span></div>
-            <p class="desc">Paperless' message queue. Hands documents between departments before anyone gets a chance to complain about the process.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">paperless-gotenberg</span>
-              <span class="badges"><span class="badge proj">Gotenberg 8</span><span class="badge">running</span></span></div>
-            <p class="desc">The intern who converts anything to PDF on demand. Never sleeps, never argues, always produces clean output.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">paperless-tika</span>
-              <span class="badges"><span class="badge proj">Apache Tika 4.1</span><span class="badge">running</span></span></div>
-            <p class="desc">Reads the documents so the archive doesn't have to. Has absorbed a lot. Has not explained what it learned.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">CAdvisor</div><span class="tag">v0.49.1</span></div>
+    <div class="role">Per-container resource metrics</div>
+    <div class="in">Tells you which container is eating CPU / RAM / disk — the detail Grafana can't see on its own. In practice: the "who's hogging the box?" answer, per container.</div><div class="cnt">1 container</div></div>
 
-      <div class="stack" style="--acc:#4f46e5" role="group" aria-label="Coolify deployment stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Coolify</h3><span class="stack-count">3 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">coolify-realtime</span>
-              <span class="badges"><span class="badge proj">Soketi · via Coolify</span><span class="badge">running</span></span></div>
-            <p class="desc">The office radio. Announces deployments to anyone who cares in real time. Everyone else ignores it.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">coolify-redis</span>
-              <span class="badges"><span class="badge proj">Redis 7</span><span class="badge">running</span></span></div>
-            <p class="desc">Another Redis. What could possibly go wrong?</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">coolify-db</span>
-              <span class="badges"><span class="badge proj">PostgreSQL 15</span><span class="badge">running</span></span></div>
-            <p class="desc">Coolify's memory. Knows the deployment secrets and has chosen, very rationally, not to share them.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">node-exporter</div><span class="tag">v1.9.0</span></div>
+    <div class="role">OS-level host metrics</div>
+    <div class="in">Low-level signals — is the OS itself healthy? Backs the "machine is fine, just the app is off" diagnosis.</div><div class="cnt">1 container</div></div>
 
-      <div class="stack" style="--acc:#e11d48" role="group" aria-label="Portainer stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Portainer</h3><span class="stack-count">2 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">portainer</span>
-              <span class="badges"><span class="badge proj">Portainer CE</span><span class="badge">running</span></span></div>
-            <p class="desc">The manager who manages nothing. Can see every container and console into every container, yet still asks someone else to read the logs.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">portainer_agent</span>
-              <span class="badges"><span class="badge proj">Portainer Agent 2.33</span><span class="badge">running</span></span></div>
-            <p class="desc">Portainer's yes-man. Does whatever the manager says, every time, without questions and without a break.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">Home Assistant</div><span class="tag">2026.11</span></div>
+    <div class="role">Brain of the smart home</div>
+    <div class="in">Automations, lights, sensors, the whole smart-home engine. Runs on the Smart Home Server (not the AI rig). In practice: every "turn the lights off while I'm out" is one of its automations.</div><div class="cnt">1 container</div></div>
 
-      <div class="stack" style="--acc:#0d9488" role="group" aria-label="SearXNG search">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>SearXNG</h3><span class="stack-count">1 service</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">searxng</span>
-              <span class="badges"><span class="badge proj">SearXNG 2026.10</span><span class="badge">running</span></span></div>
-            <p class="desc">The private search engine. Asks Google, Brave, and DuckDuckGo without telling them it's you. No tracking, no profiling, no small talk.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">Immich</div><span class="tag">v3</span></div>
+    <div class="role">Self-hosted Google Photos alternative</div>
+    <div class="in">Your phone's camera roll, stored and searchable on your hardware. 4 containers: server + ML engine + Postgres + Redis.</div><div class="cnt">4 containers</div></div>
 
-      <div class="stack" style="--acc:#db2777" role="group" aria-label="Media and reading stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Media &amp; Reading</h3><span class="stack-count">2 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">music-assistant</span>
-              <span class="badges"><span class="badge proj">Music Assistant Server 2.10</span><span class="badge">running</span></span></div>
-            <p class="desc">The music department. Plumbs your streaming services into the house so it sounds smarter than it is. Plays in the background and never takes credit.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">calibre-web-automated</span>
-              <span class="badges"><span class="badge proj">Calibre-Web v4.0</span><span class="badge">running</span></span></div>
-            <p class="desc">The librarian. Shelves your e-books so you can forget they exist. Auto-imports, silently, very professionally.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">Paperless-ngx</div><span class="tag">latest</span></div>
+    <div class="role">OCR + searchable document archive</div>
+    <div class="in">Scan / drop a PDF or photo → it extracts the text, tags it, files it, and makes it searchable. 4 containers: webserver + tika (extraction) + gotenberg (PDF conversion) + Redis broker.</div><div class="cnt">4 containers</div></div>
 
-      <div class="stack" style="--acc:#0891b2" role="group" aria-label="Remote and developer tools stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Remote &amp; Dev Tools</h3><span class="stack-count">2 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">code-server</span>
-              <span class="badges"><span class="badge proj">VS Code server 4.109</span><span class="badge">running</span></span></div>
-            <p class="desc">VS Code in a box, in the server closet. Same editor, no local fan noise, and zero blame next time something hangs a build.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">remote-laptop</span>
-              <span class="badges"><span class="badge proj">Ubuntu Desktop · LXDE + VNC</span><span class="badge">running</span></span></div>
-            <p class="desc">A 2004-era laptop that lives in the cloud so you don't have to remember it exists. Occasionally appears in the browser with zero explanation.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">Calibre-Web</div><span class="tag">latest</span></div>
+    <div class="role">E-book library in the browser</div>
+    <div class="in">Browses your e-book / audiobook library. In practice: read the night's chapter from the tablet with no app needed.</div><div class="cnt">1 container</div></div>
 
-      <div class="stack" style="--acc:#64748b" role="group" aria-label="Edge and networking stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Edge &amp; Networking</h3><span class="stack-count">2 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">pihole</span>
-              <span class="badges"><span class="badge proj">Pi-hole 2026.10</span><span class="badge">running</span></span></div>
-            <p class="desc">The intern who blocks bad ads at the door. Has strong opinions about your streaming service. Will never, ever admit it does anything.</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">nginx-proxy-manager-app-1</span>
-              <span class="badges"><span class="badge proj">Nginx Proxy Manager</span><span class="badge">running</span></span></div>
-            <p class="desc">The front desk. Decides who gets in, hands out TLS certificates, and takes credit for literally everyone else's work.</p>
-          </article>
-        </div>
-      </div>
-    </div>
+  <div class="card"><div class="top"><div class="nm">Pi-hole</div><span class="tag">latest</span></div>
+    <div class="role">Network-wide ad + tracker blocking</div>
+    <div class="in">Sits at the router; every device's DNS goes through it. Blocks ads and trackers before they reach anything in the house.</div><div class="cnt">1 container</div></div>
 
-    <!-- ============ AI RIG ============ -->
-    <div class="host" aria-labelledby="s2">
-      <div class="host-head">
-        <h2 id="s2">AI Rig</h2>
-        <span class="count">3 containers · 2 stacks</span>
-        <p class="host-note">The graphics-card machine that runs the local models and keeps a couple of other friends close.</p>
-      </div>
+  <div class="card"><div class="top"><div class="nm">Nginx Proxy Manager</div><span class="tag">latest</span></div>
+    <div class="role">Reverse proxy + auto-HTTPS</div>
+    <div class="in">Sits in front of everything, routing clean URLs with automatic TLS. “Face ID is on a clean name — never a raw IP and port.”</div><div class="cnt">1 container</div></div>
 
-      <div class="stack" style="--acc:#2f6fed" role="group" aria-label="Open WebUI stack">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Open WebUI</h3><span class="stack-count">2 services</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">open-webui</span>
-              <span class="badges"><span class="badge proj">Open WebUI (main)</span><span class="badge">running</span></span></div>
-            <p class="desc">The face of the AI department. Lets you talk to local models so you can claim at parties that you "built your own AI."</p>
-          </article>
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">caddy</span>
-              <span class="badges"><span class="badge proj">Caddy 2.11</span><span class="badge">running</span></span></div>
-            <p class="desc">The bouncer who does paperwork. Serves Open WebUI on the right port, hands out certificates, never asks for anything back.</p>
-          </article>
-        </div>
-      </div>
+  <div class="card"><div class="top"><div class="nm">DuckDNS</div><span class="tag">latest</span></div>
+    <div class="role">Dynamic DNS</div>
+    <div class="in">Because a home IP doesn't stay the same — this watches the connection and keeps the domain pointed at it.</div><div class="cnt">1 container</div></div>
 
-      <div class="stack" style="--acc:#e11d48" role="group" aria-label="Portainer">
-        <div class="stack-head"><span class="stack-dot" aria-hidden="true"></span><h3>Portainer</h3><span class="stack-count">1 service</span></div>
-        <div class="stack-grid">
-          <article class="card">
-            <div class="head"><span class="dot" aria-hidden="true"></span><span class="name">portainer</span>
-              <span class="badges"><span class="badge proj">Portainer CE</span><span class="badge">running</span></span></div>
-            <p class="desc">The other Portainer. Fresh hire, same job. Please do not tell the first Portainer about this.</p>
-          </article>
-        </div>
-      </div>
-    </div>
+  <div class="card"><div class="top"><div class="nm">SearXNG</div><span class="tag">latest</span></div>
+    <div class="role">Private meta-search engine</div>
+    <div class="in">Aggregates results from many engines without tracking you. In practice: a homegrown "look it up" that doesn't ring the catalog back.</div><div class="cnt">1 container</div></div>
 
-    <footer>
-      <p>Last updated: <time datetime="2026-11-03">November 3, 2026</time> · 28 containers · 12 stacks · all reported running at time of publication.</p>
-      <p class="disclaimer">
-        Public summary. Hostnames, IP addresses, ports, paths, and credentials are intentionally omitted.
-        Version numbers are upstream release families, not internal build identifiers.
-      </p>
-    </footer>
-  </div>
+  <div class="card"><div class="top"><div class="nm">Code-server</div><span class="tag">latest</span></div>
+    <div class="role">VS Code in a browser</div>
+    <div class="in">Full editor, runs headless (LinuxServer.io build). In practice: edit anything from any device, no local VS Code needed.</div><div class="cnt">1 container</div></div>
+
+  <div class="card"><div class="top"><div class="nm">OpenSSH Server</div><span class="tag">latest</span></div>
+    <div class="role">Remote shell access</div>
+    <div class="in">The front door for manual admin when the GUI isn't enough — a managed, isolated SSH endpoint.</div><div class="cnt">1 container</div></div>
+
+  <div class="card"><div class="top"><div class="nm">n8n</div><span class="tag">latest</span></div>
+    <div class="role">Visual workflow automation</div>
+    <div class="in">Self-hosted, drag-and-drop pipelines connecting apps and data. In practice: "when X happens, do Y" without leaving the browser. 2 containers: n8n + Postgres.</div><div class="cnt">2 containers</div></div>
+
+  <div class="card"><div class="top"><div class="nm">Music Assistant</div><span class="tag">latest</span></div>
+    <div class="role">Universal music streaming</div>
+    <div class="in">Feeds your libraries (Spotify, local, Sonos, …) into a one-screen player. In practice: one tap and the whole house listens.</div><div class="cnt">1 container</div></div>
+
+  <div class="card"><div class="top"><div class="nm">Coolify</div><span class="tag">1.0.17</span></div>
+    <div class="role">Self-hosted app platform</div>
+    <div class="in">Your own "deploy it in one click" platform on hardware you already own. In practice: spin up a new service instead of reaching for the cloud. 3 containers: Postgres + Redis + realtime.</div><div class="cnt">3 containers</div></div>
+
+  <div class="card"><div class="top"><div class="nm">Portainer CE</div><span class="tag">lts</span></div>
+    <div class="role">Docker management UI</div>
+    <div class="in">GUI for all the containers above — start / stop / inspect / logs. In practice: the "which one is off?" panel. 2 containers: Portainer + its agent.</div><div class="cnt">2 containers</div></div>
+
+  <div class="card"><div class="top"><div class="nm">Langfuse</div><span class="tag">4</span></div>
+    <div class="role">LLM observability &amp; evals</div>
+    <div class="in">Tracing + prompt + scoring layer over the AI stack — every call logged, costed and evaluable. In practice: "which prompt regressed?" → open the trace. 7 containers: web, worker, AI-gateway, ClickHouse, Postgres, Redis, MinIO.</div><div class="cnt">7 containers</div></div>
+
+  <div class="card"><div class="top"><div class="nm">Remote Desktop</div><span class="tag">VNC</span></div>
+    <div class="role">Full Linux UI over the network</div>
+    <div class="in">A real desktop you open in a browser. In practice: "I need a real screen right now" → done.</div><div class="cnt">1 container</div></div>
+
+</div>
+
+<!-- ==================== GENERAL-PC (.40) ==================== -->
+<h2>General-purpose PC <span class="ct">3 containers · all up</span></h2>
+<div class="grid">
+
+  <div class="card"><div class="top"><div class="nm">Open WebUI</div><span class="tag">main</span></div>
+    <div class="role">Chat UI for the local LLMs</div>
+    <div class="in">The chat window in a browser for the models on the AI Rig. In practice: ask the LLM a question and get an answer, no cloud.</div><div class="cnt">1 container</div></div>
+
+  <div class="card"><div class="top"><div class="nm">Caddy</div><span class="tag">latest</span></div>
+    <div class="role">Reverse proxy + automatic TLS</div>
+    <div class="in">Routes clean URLs and handles HTTPS automatically on the general-purpose PC.</div><div class="cnt">1 container</div></div>
+
+  <div class="card"><div class="top"><div class="nm">Portainer CE</div><span class="tag">latest</span></div>
+    <div class="role">Docker management UI</div>
+    <div class="in">The same "which container is off?" panel, for this box.</div><div class="cnt">1 container</div></div>
+
+</div>
+
+<!-- ==================== AI RIG (.44, native) ==================== -->
+<h2>AI Inference Rig <span class="ct">native stack · not Docker</span></h2>
+<div class="grid">
+
+  <div class="card"><div class="top"><div class="nm">Ollama</div><span class="tag">local</span></div>
+    <div class="role">Local LLM runtime</div>
+    <div class="in">Runs the models that power the "smart" things — chat, summaries, image descriptions. Text + vision tiers served from the rig.</div><div class="cnt">local install</div></div>
+
+  <div class="card"><div class="top"><div class="nm">ComfyUI</div><span class="tag">local</span></div>
+    <div class="role">Local image + video generation</div>
+    <div class="in">Generates images (and short clips) on the local GPU, behind a node-graph UI.</div><div class="cnt">local install</div></div>
+
+  <div class="card"><div class="top"><div class="nm">Face-ID Service</div><span class="tag">python</span></div>
+    <div class="role">Face recognition (this site)</div>
+    <div class="in">The engine behind the Face-ID demo at the root of this site. Trains a local face-embedding model and serves "who is this?" lookups.</div><div class="cnt">local install</div></div>
+
+</div>
+
+<div class="wrap foot">
+  <b>Sanitization note:</b> This public page lists the container directory only. It deliberately omits host names, IP addresses, ports, mount paths, user names, and any credentials or keys — the three machines are shown only by role: <b>smart-home server · general PC · AI inference rig</b>.<br>
+  <b>Last updated 2026-12-04</b> · Container directory · Smartihats home lab · refreshes weekly via the <b>refresh-smartihats-website</b> job · <a href="/">Back to Face ID</a>
+</div>
+
 </body>
 </html>
