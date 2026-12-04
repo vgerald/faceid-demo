@@ -42,7 +42,7 @@ footer b{color:var(--txt)}
 @media(max-width:560px){.ex{font-size:12px}.name{font-size:14px}}
 </style></head><body><div class="wrap">
 <h1><span class="logo">⚡ Hermes</span> — Capabilities &amp; Skills</h1>
-<p class="sub">An autonomous home-automation <b>SRE</b> agent. Below: the <b>11 always-on core tools</b> that are built in, and <b>92 on-demand skills</b> across 16 sections. Each entry shows what it does and a short <b>in-practice</b> example of it in use.</p>
+<p class="sub">An autonomous home-automation <b>SRE</b> agent. Below: the <b>11 always-on core tools</b> that are built in, and <b>89 on-demand skills</b> across 16 sections. Each entry shows what it does and a short <b>in-practice</b> example of it in use.</p>
 
 <div class="legend">
   <div><span class="k">Core tools</span><span>Always-active capabilities wired into the agent itself — how it sees, speaks, and acts.</span></div>
@@ -71,9 +71,7 @@ footer b{color:var(--txt)}
 <div class="pill"><div class="t">🗄️ File &amp; Code Ops</div><div class="d">Read / write / patch, run Python, terminal, ripgrep, code review, git workflows.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “the config has a typo” → greps to the exact line, patches, re-validates the YAML.</div></div>
 <div class="pill"><div class="t">🎙️ Media</div><div class="d">Text-to-speech, transcription, YouTube study guides, image vision.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “turn this setup video into a checklist” → transcribes and lays steps into an HTML guide.</div></div>
 <div class="pill"><div class="t">🔐 Vault</div><div class="d">Password-manager integration — credentials typed by the vault, never through chat.</div><div class="ex"><span class="exk">in practice</span>A site login → types the username, the vault fills the password, G approves.</div></div>
-</div></section>
-
-<section id="aut"><h2 class="lbl">Autonomous AI &amp; Orchestration <span class="count">11</span></h2>
+</div></section><section id="aut"><h2 class="lbl">Autonomous AI &amp; Orchestration <span class="count">10</span></h2>
 <div class="grid">
 <div class="card"><div class="name">hermes-agent</div><div class="desc">Use, configure, theme, and extend the Hermes Agent itself.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “add a status pill to my channel” → wires a job + a native message.</div></div>
 <div class="card"><div class="name">hermes-cron-jobs</div><div class="desc">Skip, pause, resume, or create scheduled cron jobs.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “skip the next two camera analyses” → adjusts the job and confirms.</div></div>
@@ -81,14 +79,11 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">honcho</div><div class="desc">Configure and troubleshoot Honcho memory.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “why did it forget my room names?” → inspects memory config and re-syncs.</div></div>
 <div class="card"><div class="name">computer-use</div><div class="desc">Drive the desktop background-first; escalate to the user on a signal.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “what does that settings dialog say?” → opens the GUI, reads the value, reports back.</div></div>
 <div class="card"><div class="name">opencode</div><div class="desc">Delegate coding to the OpenCode CLI for features or PR review.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “add a /status endpoint” → hands the diff to OpenCode, then reviews the result.</div></div>
-<div class="card"><div class="name">n8n-workflow-builder</div><div class="desc">Converts a plain-English automation request into ready-to-use n8n workflow JSON — HTTP nodes, HA Webhooks, OpenAI/LLM calls, filters and branches.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “when the doorbell fires, classify the clip and post it to #alerts” → emits a drop-in n8n workflow JSON.</div></div>
 <div class="card"><div class="name">agent-security-hardening</div><div class="desc">Security hardening guidance for AI agent runtimes: untrusted content, tool invocation, credentials, workspace writes, and multi-tenant safety.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “we are building a new agent worker” → reviews its tool surface and hardening gaps before it ships.</div></div>
 <div class="card"><div class="name">hermes-config-git-backup</div><div class="desc">Version-control a Hermes Agent setup to a private GitHub repo — configs, skills, and secrets tracked safely with a fail-closed .gitignore.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “keep my Hermes setup backed up” → commits the config, pushes to the private repo, verifies the push.</div></div>
 <div class="card"><div class="name">skill-vetter</div><div class="desc">Security-first vetting of third-party skills before install — scans for red flags, permission scope, and suspicious patterns, then issues a verdict.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “vet this new skill before enabling it” → reads the source, sweeps for risky patterns, hands back a clean/pending/critical verdict.</div></div>
 <div class="card"><div class="name">security-threat-model</div><div class="desc">Repo-grounded threat modeling: enumerate trust boundaries, assets, abuse paths, and mitigations, and write a concise Markdown threat model.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “threat model this repo before launch” → walks the boundaries, lists the abuse paths, drops the Markdown model.</div></div>
-</div></section>
-
-<section id="cre"><h2 class="lbl">Creative &amp; Design <span class="count">13</span></h2>
+</div></div></section><section id="cre"><h2 class="lbl">Creative &amp; Design <span class="count">13</span></h2>
 <div class="grid">
 <div class="card"><div class="name">comfyui</div><div class="desc">Generate images, video, and audio via diffusion workflows.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “a hero image for this page” → runs the workflow and drops a PNG.</div></div>
 <div class="card"><div class="name">comfy-imagegen-44</div><div class="desc">Local image generation on the AI rig via ComfyUI and the Z-Image graph.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “render a product still” → drives the local Z-Image graph and returns the PNG, no cloud calls.</div></div>
@@ -103,72 +98,50 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">touchdesigner-mcp</div><div class="desc">Control TouchDesigner via twozero MCP.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “bump the audio-reactive preset” → sends the parameter change.</div></div>
 <div class="card"><div class="name">webgl-scene-screenshot</div><div class="desc">Render, screenshot, and debug local three.js / WebGL scenes.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “why is my scene blank?” → loads it, screenshots, isolates the GL error.</div></div>
 <div class="card"><div class="name">bibleverse-kids-video</div><div class="desc">Build bible-verse-for-kids episode videos — 120s, 720p, captioned and ready to share with the little ones.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “make an episode on the Good Samaritan” → renders the full episode with visuals, captions, and music.</div></div>
-</div></section>
-
-<section id="data"><h2 class="lbl">Data Science <span class="count">1</span></h2>
+</div></div></section><section id="data"><h2 class="lbl">Data Science <span class="count">1</span></h2>
 <div class="grid">
 <div class="card"><div class="name">jupyter-live-kernel</div><div class="desc">Iterative Python via a live Jupyter kernel.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “explore this CSV” → loads it in a live kernel and works it slice by slice.</div></div>
-</div></section>
-
-<section id="dev"><h2 class="lbl">DevOps &amp; Containers <span class="count">5</span></h2>
+</div></div></section><section id="dev"><h2 class="lbl">DevOps &amp; Containers <span class="count">4</span></h2>
 <div class="grid">
 <div class="card"><div class="name">docker-management</div><div class="desc">Manage Docker containers, images, volumes, and Compose.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “which images can be pulled fresh?” → lists the updateable ones across the lab.</div></div>
 <div class="card"><div class="name">sdlc-review</div><div class="desc">Review Kanban handoffs and route verified outcomes.</div><div class="ex"><span class="exk">in practice</span>A ticket lands → validates the claim before routing it on.</div></div>
 <div class="card"><div class="name">github-pages-publish</div><div class="desc">Publish and verify HTML pages on the smartihats site.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “put this page up” → sanitizes it, pushes, and confirms it’s live.</div></div>
-<div class="card"><div class="name">python-service-deployment</div><div class="desc">Package a Python service for deployment (Dockerfile + systemd).</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “make this script a service” → ships a Dockerfile, unit file, and a quickstart.</div></div>
 <div class="card"><div class="name">monitoring-expert</div><div class="desc">Observability stack: Prometheus + Grafana, structured logging, alert rules, tracing, load testing, and capacity planning.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “why did the doorbell pipeline stall?” → reads the Prometheus targets and Grafana panel for the failing step.</div></div>
-</div></section>
-
-<section id="mail"><h2 class="lbl">Email <span class="count">4</span></h2>
+</div></div></section><section id="mail"><h2 class="lbl">Email <span class="count">4</span></h2>
 <div class="grid">
 <div class="card"><div class="name">email-inbox-triage</div><div class="desc">Triage an inbox: prioritize threads and draft replies safely.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “sort my inbox by urgency” → ranks threads and drafts the three that need action.</div></div>
 <div class="card"><div class="name">gmail-himalaya</div><div class="desc">Manage the account’s email via himalaya on this install.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “did I reply to the contractor?” → checks and shows that thread.</div></div>
 <div class="card"><div class="name">himalaya</div><div class="desc">Send and manage IMAP/SMTP email from the terminal.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “send that invoice receipt” → composes and sends it over SMTP.</div></div>
 <div class="card"><div class="name">Inbox</div><div class="desc">Master any inbox — email, chat, or feeds: triage frameworks, cognitive-load reduction, and multi-channel prioritization.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “run my inbox review” → full snapshot ranked signal / decision / waiting / noise, with next moves.</div></div>
-</div></section>
-
-<section id="gen"><h2 class="lbl">General &amp; Utilities <span class="count">9</span></h2>
+</div></div></section><section id="gen"><h2 class="lbl">General &amp; Utilities <span class="count">9</span></h2>
 <div class="grid">
 <div class="card"><div class="name">docker-health-monitor</div><div class="desc">Monitor container health: status, CPU / memory, restart counts, and image freshness.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “any containers restarting?” → flags the loop and its restart count.</div></div>
-<div class="card"><div class="name">google-drive</div><div class="desc">Google Drive access: setup, auth, and read/write via drivectl.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “grab the latest budget sheet” → lists, downloads, and parses it.</div></div>
-<div class="card"><div class="name">google-drive-access</div><div class="desc">Access the shared Drive folder via drivectl.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “is that doc in the shared folder?” → locates and reads it.</div></div>
 <div class="card"><div class="name">google-drive-cli</div><div class="desc">Drive, Docs, and Sheets via drivectl — list, download, read, update.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “update the status column” → writes the cells directly.</div></div>
 <div class="card"><div class="name">hermes-desktop-plugins</div><div class="desc">Write desktop-app plugins that add UI panes and commands.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “add a lights panel to the app” → authors the plugin.</div></div>
 <div class="card"><div class="name">home-assistant-best-practices</div><div class="desc">Best practices for HA automations, helpers, scripts, controls, and dashboards.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “best way to model this button?” → recommends the right entity_id, mode, and a helper.</div></div>
 <div class="card"><div class="name">local-ai-pipeline-apps</div><div class="desc">Build local-AI pipeline web apps: app.py + quickstart.sh.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “wrap this model in a UI” → ships a run-now starter app.</div></div>
 <div class="card"><div class="name">skills-batch-install</div><div class="desc">Install a list or digest of skills in one go.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “install these five” → batch-installs, security-scans, and confirms.</div></div>
 <div class="card"><div class="name">yuanbao</div><div class="desc">Yuanbao groups: @-mention users and query info / members.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “ping the group to confirm” → @-mentions the right handle.</div></div>
-</div></section>
-
-<section id="gh"><h2 class="lbl">GitHub &amp; PRs <span class="count">5</span></h2>
+</div><div class="card"><div class="name">the-director-n8n-workflow-builder</div><div class="desc"></div></div><div class="card"><div class="name">screenpipe</div><div class="desc">Search screen and audio history recorded by Screenpipe and optionally save selected context into claude-mem. Use when the user asks to recall desktop activity, a meeting, or something seen in another app through Screenpipe.</div></div></div></section><section id="gh"><h2 class="lbl">GitHub &amp; PRs <span class="count">5</span></h2>
 <div class="grid">
 <div class="card"><div class="name">github-auth</div><div class="desc">GitHub auth: HTTPS tokens, SSH keys, gh CLI login.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “gh isn’t authenticating” → sets up the key and verifies it.</div></div>
 <div class="card"><div class="name">github-code-review</div><div class="desc">Review PRs: read the diff and leave inline comments.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “review this PR” → reads the diff and leaves inline notes.</div></div>
 <div class="card"><div class="name">github-issues</div><div class="desc">Create, triage, label, and assign GitHub issues.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “log this as a bug” → files the issue with the right labels.</div></div>
 <div class="card"><div class="name">github-pr-workflow</div><div class="desc">PR lifecycle: branch, commit, open, watch CI, merge.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “open a PR for the fix” → branches, commits, opens, watches CI.</div></div>
 <div class="card"><div class="name">github-repo-management</div><div class="desc">Clone, create, or fork repos; manage remotes and releases.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “spin up a repo for this” → creates it and pushes the first commit.</div></div>
-</div></section>
-
-<section id="sre"><h2 class="lbl">Home Assistant · SRE <span class="count">4</span></h2>
+</div></div></section><section id="sre"><h2 class="lbl">Home Assistant · SRE <span class="count">4</span></h2>
 <div class="grid">
 <div class="card"><div class="name">ha-sre</div><div class="desc">Site-reliability checks and repairs on the Home Assistant lab host.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “HA felt slow this morning” → runs the check, isolates the integration, reloads it.</div></div>
 <div class="card"><div class="name">health</div><div class="desc">The /health command — a read-only whole-lab audit; findings only, no changes.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> <span class="do">/health</span> → audits all three machines and logs findings, touching nothing.</div></div>
 <div class="card"><div class="name">maintain</div><div class="desc">The /maintain command — a repair loop that waits for per-item approval.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> <span class="do">/maintain</span> → lists fixes lowest-risk-first and runs only the ones G names.</div></div>
 <div class="card"><div class="name">immich-media-api</div><div class="desc">Pull people photos and TV media from a self-hosted Immich.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “pull the ten newest pics of the dog” → queries people + assets and returns the set.</div></div>
-</div></section>
-
-<section id="hap"><h2 class="lbl">Home Assistant Practices <span class="count">1</span></h2>
+</div></div></section><section id="hap"><h2 class="lbl">Home Assistant Practices <span class="count">1</span></h2>
 <div class="grid">
 <div class="card"><div class="name">blink-daily-summary</div><div class="desc">Daily Blink camera automation with AI analysis of clips.</div><div class="ex"><span class="exk">in practice</span>Nightly → reviews that day’s clips and sends a three-bullet summary.</div></div>
-</div></section>
-
-<section id="media"><h2 class="lbl">Media &amp; Audio <span class="count">2</span></h2>
+</div></div></section><section id="media"><h2 class="lbl">Media &amp; Audio <span class="count">1</span></h2>
 <div class="grid">
 <div class="card"><div class="name">heartmula</div><div class="desc">Suno-like song generation from lyrics and tags.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “a 30-second ambient loop for the lounge” → generates the track.</div></div>
-<div class="card"><div class="name">youtube-tutorial-study</div><div class="desc">Turn tutorial videos into tabbed HTML study guides.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “turn the Zigbee tutorial into steps” → transcribes it into a study guide.</div></div>
-</div></section>
-
-<section id="mlops"><h2 class="lbl">MLOps &amp; LLMs <span class="count">14</span></h2>
+</div></section><section id="mlops"><h2 class="lbl">MLOps &amp; LLMs <span class="count">14</span></h2>
 <div class="grid">
 <div class="card"><div class="name">audiocraft-audio-generation</div><div class="desc">AudioCraft: MusicGen text-to-music, AudioGen text-to-sound.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “a rain + SFX sound bed” → composes it via AudioCraft.</div></div>
 <div class="card"><div class="name">chroma</div><div class="desc">Embedding store for RAG and semantic search.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “find the closest match in the corpus” → runs the vector query.</div></div>
@@ -184,9 +157,7 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">langfuse</div><div class="desc">Open-source LLM observability: trace agent runs, inspect prompts and costs, manage a self-hosted project.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “where did that run spend its tokens?” → pulls the trace from the lab’s Langfuse stack.</div></div>
 <div class="card"><div class="name">hindsight-docs</div><div class="desc">Full Hindsight reference: local AI memory, decision models, and the TypeSafe Jev backend — install, configure, integrate.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “how do I wire Jev into an app?” → returns the exact env config and API examples.</div></div>
 <div class="card"><div class="name">local-fleet</div><div class="desc">The local AI inference fleet: which box is serving, which are healthy, why a request routed where — and pulling models onto the right box.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “which box am I on?” → checks fleet health and reports routing and fallback.</div></div>
-</div></section>
-
-<section id="prod"><h2 class="lbl">Productivity &amp; Docs <span class="count">10</span></h2>
+</div></div></section><section id="prod"><h2 class="lbl">Productivity &amp; Docs <span class="count">10</span></h2>
 <div class="grid">
 <div class="card"><div class="name">box</div><div class="desc">Box cloud files: sharing, search, and metadata.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “find the signed NDA” → searches and opens it.</div></div>
 <div class="card"><div class="name">document-to-action-items</div><div class="desc">Extract cited obligations, deadlines, and tasks from documents.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “what do I owe in this contract?” → extracts owner + date for each item.</div></div>
@@ -198,9 +169,7 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">live-dashboard</div><div class="desc">Build self-updating dashboards from live data sources.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “a board with HA uptime, Immich growth, Ollama throughput” → wires the live sources into one page.</div></div>
 <div class="card"><div class="name">weekly-review-planning</div><div class="desc">Weekly reset: commitments, stalled work, and next-week plan.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “kick off the week” → drafts commitments and the plan.</div></div>
 <div class="card"><div class="name">microsoft-office</div><div class="desc">Create, read, and edit Word, PowerPoint, and Excel files — decks from notes, spreadsheets built and filled, docs reformatted.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “turn these notes into a client deck” → builds a formatted .pptx with the sections he asked for.</div></div>
-</div></section>
-
-<section id="res"><h2 class="lbl">Research &amp; Search <span class="count">8</span></h2>
+</div></div></section><section id="res"><h2 class="lbl">Research &amp; Search <span class="count">8</span></h2>
 <div class="grid">
 <div class="card"><div class="name">blogwatcher</div><div class="desc">Monitor blogs and RSS / Atom feeds.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “any new posts on my feeds?” → digests just the delta.</div></div>
 <div class="card"><div class="name">competitor-news-monitor</div><div class="desc">Watch named companies for material news with cited digests.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “did vendor X ship anything?” → returns a cited digest.</div></div>
@@ -210,27 +179,21 @@ footer b{color:var(--txt)}
 <div class="card"><div class="name">qmd</div><div class="desc">Hybrid local search over notes, docs, and transcripts.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “find where we discussed that” → searches the local corpus.</div></div>
 <div class="card"><div class="name">research-paper-writing</div><div class="desc">Write ML papers (NeurIPS / ICML / ICLR) from design to submission.</div><div class="ex"><span class="exk">in practice</span>A draft in hand → writes the sections and the figures plan.</div></div>
 <div class="card"><div class="name">searxng-search</div><div class="desc">Free keyless meta-search aggregating 70+ engines.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “best source for that doc?” → ranks results, no API key needed.</div></div>
-</div></section>
-
-<section id="sh"><h2 class="lbl">Smart Home <span class="count">1</span></h2>
+</div></div></section><section id="sh"><h2 class="lbl">Smart Home <span class="count">1</span></h2>
 <div class="grid">
 <div class="card"><div class="name">faceid-maintainer</div><div class="desc">Monitor, troubleshoot, and maintain the Face ID service (InsightFace + Immich + Home Assistant).</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “is face recognition working?” → runs the daily check across all three services.</div></div>
-</div></section>
-
-<section id="sw"><h2 class="lbl">Software Development <span class="count">3</span></h2>
+</div></div></section><section id="sw"><h2 class="lbl">Software Development <span class="count">3</span></h2>
 <div class="grid">
 <div class="card"><div class="name">github</div><div class="desc">GitHub via the gh CLI: PRs, issues, reviews, repos, auth.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “what’s open on the repo?” → lists the PRs, issues, and CI state.</div></div>
 <div class="card"><div class="name">plan</div><div class="desc">Write a markdown plan to .hermes/plans/; no execution.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “plan the migration before we touch anything” → drafts the plan and waits.</div></div>
 <div class="card"><div class="name">jev-questions</div><div class="desc">Writing effective TypeSafe Jev questions: atomic decomposition, state preparation, and confidence gating for triage, review gating, and failure classification.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “gate the review with Jev” → decomposes the check into typed questions and reads the calibrated probabilities.</div></div>
-</div></section>
-
-<section id="web"><h2 class="lbl">Web Recovery <span class="count">1</span></h2>
+</div></div></section><section id="web"><h2 class="lbl">Web Recovery <span class="count">1</span></h2>
 <div class="grid">
 <div class="card"><div class="name">blocked-page-recovery</div><div class="desc">Recover blocked content: 403/429, paywall, WAF, or bot-walled pages.</div><div class="ex"><span class="exk">in practice</span><span class="you">G:</span> “that page blocked us” → retries via the browser route and extracts it.</div></div>
-</div></section>
+</div></div></section></section>
 
 <footer>
   <b>Sanitization note:</b> This public page lists the agent’s capabilities and skills only. It deliberately omits host names, IP addresses, ports, mount paths, user names, and any credentials or keys. The lab’s three machines are shown only by role: <b>smart-home server · AI rig · general PC</b>.<br>
-  Hermes Agent (Nous Research) · 92 on-demand skills across 16 sections · 11 always-on core tools · skills security-scanned via the curated registry · <span class="updated">last updated 2026-12-02</span>
+  Hermes Agent (Nous Research) · 89 on-demand skills across 16 sections · 11 always-on core tools · skills security-scanned via the curated registry · <span class="updated">last updated 2026-12-04</span>
 </footer>
 </div></body></html>
