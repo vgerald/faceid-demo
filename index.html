@@ -82,6 +82,19 @@ td img{width:56px;height:56px;border-radius:6px;object-fit:cover}
 <div class="step"><b>Annotated copy</b><span>A <code>faces-</code> image with names drawn on it is saved next to the original.</span></div>
 <div class="step"><b>Home Assistant</b><span>Your notification says who was seen; automations can react to it.</span></div>
 </div></section>
+<section id="how">
+<h2>How it works under the hood</h2>
+<p class="lead">Detection and matching are two different models. The detector finds faces; the recognizer turns each face into a short vector of numbers that can be compared against the people you already named in Immich. No cloud API is involved at any step.</p>
+<div class="steps">
+<div class="step"><b>1 · Detection</b><span>InsightFace <code>buffalo_l</code> (SCRFD) finds every face with confidence above a threshold, largest first. A rotation fallback retries at 90°, 180° and 270° when the native orientation yields zero faces — then maps the boxes back to original coordinates — so ceiling- and wall-mounted cameras work too.</span></div>
+<div class="step"><b>2 · Embedding</b><span>An ArcFace model produces a 512-number fingerprint per face. It is a vector, not a photo: mathematically irreversible, and it never leaves your network.</span></div>
+<div class="step"><b>3 · Matching</b><span>pgvector nearest-neighbour search against the Immich face library: the 100 closest library faces are grouped per named person. A match is declared when the best cosine distance is below 0.42.</span></div>
+<div class="step"><b>4 · Delivery</b><span>Results flow to Home Assistant three ways: the <code>faceid_recognition</code> event, a per-camera sensor, and optional per-person MQTT presence binary-sensors that expire automatically.</span></div>
+<div class="step"><b>5 · Annotated copy</b><span>A <code>faces-*.jpg</code> is drawn next to the original frame — green box = identified, red = unknown — and published atomically (temp file + rename) into the HA clips folder.</span></div>
+</div>
+<p class="lead" style="margin-top:18px">The service is API-key authenticated and fails closed, inference is serialized with a lock, and every failure path falls back to the original automation behavior — a broken recognition step can never take down your motion notifications.</p>
+</section>
+
 
 <section><h2>A real example from my front door</h2>
 <p class="lead">The left image is the frame Home Assistant saved. The right one is the copy the service writes next to it.</p>
@@ -97,6 +110,22 @@ td img{width:56px;height:56px;border-radius:6px;object-fit:cover}
 <div class="metric"><b>≈ 190 ms</b><span>analysis time on a CPU (no GPU)</span></div>
 </div>
 <p class="note">The person shown is the site owner. Any name that was not explicitly allowed is replaced by “Known person”.</p></section>
+<section id="stats">
+<h2>Detection stats</h2>
+<p class="lead">Live numbers from the running system, measured 2026-12-16.</p>
+<div class="metrics">
+<div class="metric"><b>25,360</b><span>face embeddings in the Immich library</span></div>
+<div class="metric"><b>56</b><span>named people recognized</span></div>
+<div class="metric"><b>8</b><span>cameras processed</span></div>
+<div class="metric"><b>530</b><span>motion frames analyzed in 30 days</span></div>
+<div class="metric"><b>45</b><span>frames with at least one face (44 single, 1 double)</span></div>
+<div class="metric"><b>126</b><span>annotated faces-copies published</span></div>
+<div class="metric"><b>≈190 ms</b><span>analysis time per frame, CPU only</span></div>
+<div class="metric"><b>157</b><span>automated tests, all passing</span></div>
+</div>
+<p class="lead" style="margin-top:16px;font-size:.9rem">Most no-face frames are night or backyard views. Frames with visible faces are now detected reliably at any 90° increment since the December rotation fix.</p>
+</section>
+
 
 <section><h2>The review report</h2>
 <p class="lead">A report lists every image with numbered boxes (green = identified, red = unidentified), a crop of each face,
@@ -134,6 +163,33 @@ closest candidate for review. A lower threshold means fewer false matches and mo
 <li>Images are kept only as long as your own retention job keeps them.</li>
 <li>Not a security or access-control system: no liveness or anti-spoofing checks.</li></ul></div>
 </section>
+<section id="usecases">
+<h2>Where it helps — and where it doesn't</h2>
+<div class="cards">
+<div class="card" style="padding:18px 20px">
+<h3 style="color:#4cc46b">What it does well</h3>
+<ul style="margin:8px 0 0;padding-left:20px;color:#c9d4e3;font-size:.95rem;line-height:1.7">
+<li><b>Named doorbell notifications</b> — your phone says who is at the door, on any HA camera.</li>
+<li><b>Per-person presence automations</b> — auto-expiring MQTT sensors drive greeting lights, HVAC setbacks, "someone home" modes.</li>
+<li><b>Live dashboard feed</b> — the last 10 recognitions with annotated images, updated in real time.</li>
+<li><b>Zero extra labeling</b> — it uses the face library you already maintain in Immich; name a person once and every camera benefits.</li>
+<li><b>Privacy by architecture</b> — no cloud face API, no subscription, no biometric data leaving your LAN.</li>
+</ul>
+</div>
+<div class="card" style="padding:18px 20px">
+<h3 style="color:#e6b450">Honest limitations</h3>
+<ul style="margin:8px 0 0;padding-left:20px;color:#c9d4e3;font-size:.95rem;line-height:1.7">
+<li><b>Match quality tracks your library</b> — few clean, named faces per person means more "Unknown".</li>
+<li><b>No liveness detection</b> — a photo can match; do not use for access control.</li>
+<li><b>Orientation</b> — the fallback covers 90° increments only; arbitrary tilt can still evade detection.</li>
+<li><b>Night frames</b> often contain no detectable face ("no face visible").</li>
+<li><b>Single-process throughput</b> — inference is serialized; high-motion sites can run a second instance.</li>
+<li><b>Only motion frames</b> get annotated copies; hourly contact-sheet frames are not processed.</li>
+</ul>
+</div>
+</div>
+</section>
+
 </main>
-<footer><a href="https://smartihats.com/" rel="noopener">smartihats.com</a> · <a href="https://github.com/vgerald" rel="noopener">GitHub</a><br>Generated October 31, 2026 from a live system. Smart &amp; intelligent home automation.</footer>
+<footer><a href="https://smartihats.com/" rel="noopener">smartihats.com</a> · <a href="https://github.com/vgerald" rel="noopener">GitHub</a><br>Generated from a live system; stats refreshed December 16, 2026. Smart &amp; intelligent home automation.</footer>
 </body></html>
